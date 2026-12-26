@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111d" />
+  <meta name="description" content="Soumya Dubey — Mechanical Engineer exploring aerospace systems, propulsion, CFD and mission design." />
+  <title>Soumya Dubey | Mission Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#earth" aria-label="Soumya Dubey home">SD<span> / MISSION LOG</span></a>
+    <nav class="mission-nav" aria-label="Mission navigation">
+      <a class="active" href="#earth" data-nav="earth"><i></i>EARTH</a>
+      <a href="#moon" data-nav="moon"><i></i>MOON</a>
+      <a href="#mars" data-nav="mars"><i></i>MARS</a>
+      <a href="#io" data-nav="io"><i></i>IO</a>
+      <a href="#return" data-nav="return"><i></i>RETURN</a>
+    </nav>
+    <a class="top-contact" href="mailto:soumyadubey2806@gmail.com">CONTACT <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="scene earth-scene" id="earth" data-scene="earth">
+      <div class="earth-sky" aria-hidden="true">
+        <div class="stars"></div><div class="horizon-glow"></div>
+        <div class="distant-tower tower-one"></div><div class="distant-tower tower-two"></div>
+      </div>
+      <div class="earth-copy">
+        <div class="eyebrow"><span class="status-dot"></span> MISSION CONTROL <span class="eyebrow-line"></span> SRIHARIKOTA, INDIA</div>
+        <p class="intro-kicker">ENGINEERING THE WAY FORWARD</p>
+        <h1>Soumya<br><em>Dubey.</em></h1>
+        <p class="role-line">Mechanical Engineer <b>|</b> Aspiring Aerospace Engineer</p>
+        <p class="intro-copy">Exploring the intersection of mechanical systems, aerospace engineering and computational methods — from propulsion concepts to aerodynamic performance.</p>
+        <div class="degree-chip"><span class="chip-icon">✳</span><span><small>UNDERGRADUATE</small><strong>B.Tech Mechanical Engineering</strong><small>AMRITA VISHWA VIDYAPEETHAM · BENGALURU</small></span></div>
+        <div class="focus-row"><span>FOCUS AREAS</span><b>PROPULSION</b><b>CFD / FEA</b><b>UAV SYSTEMS</b><b>MISSION DESIGN</b></div>
+        <div class="hero-actions">
+          <a class="primary-button" href="#moon">EXPLORE MISSION <span>↗</span></a>
+          <a class="text-button" href="mailto:soumyadubey2806@gmail.com">GET IN TOUCH</a>
+        </div>
+      </div>
+
+      <div class="launch-composition" aria-label="Illustration of a spacecraft standing on a launchpad">
+        <div class="launch-label label-left"><span>01 / VEHICLE</span><strong>SD-X / CONCEPT</strong></div>
+        <div class="launch-label label-right"><span>LAUNCH SITE</span><strong>SDSC · SHAR</strong></div>
+        <div class="gantry">
+          <div class="gantry-top"></div><div class="gantry-spine"></div><div class="gantry-leg"></div><div class="gantry-cross cross-a"></div><div class="gantry-cross cross-b"></div>
+        </div>
+        <div class="rocket" id="rocket">
+          <div class="rocket-nose"></div><div class="rocket-body"><div class="rocket-window"></div><div class="rocket-band"></div></div>
+          <div class="rocket-fin fin-left"></div><div class="rocket-fin fin-right"></div><div class="rocket-nozzle"></div>
+          <div class="flame" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="pad"><div class="pad-top"></div><div class="pad-column"></div><div class="pad-base"></div></div>
+        <div class="ground-line"></div>
+        <div class="launch-coordinate">13°43′ N&nbsp;&nbsp; 80°14′ E <span>•</span> INDIA</div>
+      </div>
+      <div class="hero-footer">
+        <div class="footer-meta"><span>PORTFOLIO / 2026</span><span>ENGINEERING · RESEARCH · FLIGHT</span></div>
+        <button class="scroll-launch" id="launchButton" type="button"><span class="scroll-icon">↓</span><span>SCROLL TO LAUNCH<small>SCROLL OR SELECT TO BEGIN</small></span></button>
+        <div class="scroll-progress"><span id="progressBar"></span></div>
+      </div>
+    </section>
+
+    <section class="scene moon-scene" id="moon" data-scene="moon">
+      <div class="moon-earth" aria-hidden="true"></div>
+      <div class="section-heading">
+        <div class="eyebrow"><span class="status-dot"></span> DESTINATION 01 <span class="eyebrow-line"></span> LUNAR ORBIT</div>
+        <p class="intro-kicker">THE FOUNDATIONS</p>
+        <h2>Built on curiosity.<br><em>Grounded in engineering.</em></h2>
+        <p class="section-lede">A mechanical engineering foundation shaped by hands-on design teams, competition environments and an expanding focus on aerospace systems.</p>
+      </div>
+      <div class="moon-content">
+        <article class="info-panel education-panel"><span class="panel-index">01 / EDUCATION</span><h3>Amrita Vishwa Vidyapeetham</h3><p>B.Tech · Mechanical Engineering</p><div class="panel-rule"></div><span class="micro-label">ACADEMIC DIRECTION</span><strong>Mechanical systems with an aerospace focus.</strong></article>
+        <article class="info-panel"><span class="panel-index">02 / COMPETITIONS</span><div class="timeline-item"><b>FKDC</b><span>Steering Team Member · AIR 8</span><small>JUL — OCT 2024</small></div><div class="timeline-item"><b>GKDC</b><span>Powertrain Team Member</span><small>NOV 2024 — FEB 2025</small></div><div class="timeline-item"><b>DDC</b><span>Team Captain, Team VelAstra · AIR 17</span><small>AUG 2025 — FEB 2026</small></div></article>
+        <article class="info-panel"><span class="panel-index">03 / LEADERSHIP</span><div class="lead-item"><b>Founder & Team Lead</b><span>Team VelAstra · SAE Aerospace</span></div><div class="lead-item"><b>Reception Chair</b><span>SAE Collegiate Club</span></div><div class="lead-item"><b>Senior Executive</b><span>Vyom · Astrophysics Forum</span></div><div class="lead-item"><b>Senior Executive</b><span>Ingenium · Mechanical Engineering Forum</span></div></article>
+      </div>
+      <div class="scene-foot"><span>02 / 05 — FOUNDATIONS</span><a href="#mars">CONTINUE TO RESEARCH ↘</a></div>
+    </section>
+
+    <section class="scene mars-scene" id="mars" data-scene="mars">
+      <div class="mars-orb" aria-hidden="true"></div>
+      <div class="section-heading">
+        <div class="eyebrow"><span class="status-dot"></span> DESTINATION 02 <span class="eyebrow-line"></span> RESEARCH ZONE</div>
+        <p class="intro-kicker">RESEARCH & DEVELOPMENT</p>
+        <h2>Questions become<br><em>engineering studies.</em></h2>
+        <p class="section-lede">Selected work across propulsion, high-speed aerodynamics, thermal systems and mission architecture.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card featured"><span>01 / PROPULSION</span><h3>Preliminary Design of a Full-Flow Staged Combustion-Based Linear Aerospike Engine</h3><p>Preliminary engine-cycle and linear-aerospike nozzle design study.</p><small>THERMOCHEMISTRY · CYCLE ANALYSIS · CFD · MOC</small></article>
+        <article class="project-card"><span>02 / AERODYNAMICS</span><h3>Drag Reduction in Hypersonic Flow</h3><p>CFD study of blunt-body geometry and its influence on drag and surface heating.</p><small>ANSYS FLUENT · HYPERSONIC CFD</small></article>
+        <article class="project-card"><span>03 / MISSION DESIGN</span><h3>Apollo-Style Earth-to-Moon Mission Design</h3><p>Mission architecture study inspired by lunar transfer and operations.</p><small>TRAJECTORY · SYSTEMS THINKING</small></article>
+        <article class="project-card"><span>04 / THERMAL SYSTEMS</span><h3>Perforated Aerofoil Pin-Fin Heat Sinks</h3><p>CFD-based optimization study for aerospace cooling applications.</p><small>THERMAL CFD · PARAMETRIC STUDY</small></article>
+      </div>
+      <div class="project-more">ADDITIONAL STUDIES <span>Aerospace materials data analysis · Airfoil performance prediction using ML · Aluminum 6065 materials project · Machine-vision airfoil metrology and aerodynamic tolerance analysis</span></div>
+      <div class="scene-foot"><span>03 / 05 — RESEARCH</span><a href="#io">CONTINUE TO FIELD OPERATIONS ↘</a></div>
+    </section>
+
+    <section class="scene io-scene" id="io" data-scene="io">
+      <div class="io-glow" aria-hidden="true"></div>
+      <div class="section-heading">
+        <div class="eyebrow"><span class="status-dot"></span> DESTINATION 03 <span class="eyebrow-line"></span> FIELD OPERATIONS</div>
+        <p class="intro-kicker">BEYOND THE WORKBENCH</p>
+        <h2>Built with teams.<br><em>Tested by doing.</em></h2>
+      </div>
+      <div class="experience-grid">
+        <article class="info-panel"><span class="panel-index">PROFESSIONAL EXPERIENCE</span><h3>Volvo Group</h3><p>Project Trainee</p><div class="panel-rule"></div><h3>Avila Dynamics</h3><p>Founding Team · Autonomous docking system</p></article>
+        <article class="info-panel"><span class="panel-index">ENGINEERING COMMUNITIES</span><div class="lead-item"><b>Team Odyssey</b><span>University Rover Challenge Team · Member</span></div><div class="lead-item"><b>Team Vegam</b><span>SAE Motorsports Team · Member</span></div><div class="lead-item"><b>SAE Collegiate Club</b><span>Reception Chair · Aerospace Division</span></div><div class="lead-item"><b>Team VelAstra</b><span>Founder · Team Lead</span></div></article>
+      </div>
+      <div class="scene-foot"><span>04 / 05 — FIELD OPERATIONS</span><a href="#return">INITIATE RETURN ↘</a></div>
+    </section>
+
+    <section class="scene return-scene" id="return" data-scene="return">
+      <div class="return-horizon" aria-hidden="true"></div>
+      <div class="return-copy">
+        <div class="eyebrow"><span class="status-dot"></span> MISSION COMPLETE <span class="eyebrow-line"></span> ARABIAN SEA</div>
+        <p class="intro-kicker">OPEN FOR THE NEXT CHALLENGE</p>
+        <h2>Let's build what<br><em>comes next.</em></h2>
+        <p class="section-lede">For research collaborations, engineering opportunities and conversations about aerospace systems.</p>
+        <a class="primary-button" href="mailto:soumyadubey2806@gmail.com">SAY HELLO <span>↗</span></a>
+        <div class="contact-links"><a href="mailto:soumyadubey2806@gmail.com">SOUMYADUBEY2806@GMAIL.COM</a><a href="https://www.linkedin.com/in/soumyadubey-718b65286/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a class="resume-link" href="#" aria-disabled="true" title="Resume PDF will be added">RESUME PDF · COMING SOON</a></div>
+      </div>
+      <div class="scene-foot"><span>05 / 05 — RECOVERY</span><a href="#earth">BACK TO MISSION CONTROL ↑</a></div>
+    </section>
+  </main>
+  <div class="corner-coordinates" aria-hidden="true">SD / 001<br><span>MISSION LOG ACTIVE</span></div>
+</body>
+</html>
