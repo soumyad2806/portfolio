@@ -33,4 +33,4 @@
 @media(prefers-reduced-motion:reduce){.moon{height:auto}.moon-stage{position:relative}}
 .moon-art:before{transform:translateY(var(--drop,0px))}
 @media(min-width:901px) and (orientation:landscape){.moon-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080e19 20%,#080e1900 48%)}.moon-copy,.moon blockquote,.explore{z-index:1}}
-@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.track{height:260vh}.moon{height:380vh;margin-top:-160vh;z-index:2;background:none;pointer-events:none}.moon-stage{background:#080e19;pointer-events:auto}}
+@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.moon{height:380vh;margin-top:-160vh;z-index:2;background:none;pointer-events:none}.moon-stage{background:#080e19;pointer-events:auto}}
