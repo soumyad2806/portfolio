@@ -1,63 +1,56 @@
 (() => {
-  const earth = document.querySelector(".earth-scene");
-  const rocket = document.getElementById("rocket");
-  const launchButton = document.getElementById("launchButton");
-  const progressBar = document.getElementById("progressBar");
-  const navLinks = [...document.querySelectorAll("[data-nav]")];
-  const scenes = [...document.querySelectorAll("[data-scene]")];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let launched = false;
+  const $ = (q) => document.querySelector(q);
+  const section = $("#earth"), track = $(".track"), stage = $(".stage"), hud = $(".hud"), button = $("#launchButton");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const small = matchMedia("(max-width: 900px), (orientation: portrait)");
+  const range = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  let auto = 0;
 
-  function beginLaunch() {
-    if (launched) {
-      document.querySelector("#moon").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-      return;
-    }
-    launched = true;
-    earth.classList.add("launching");
-    launchButton.querySelector("span:last-child").innerHTML = "ASCENDING<small>MISSION SEQUENCE INITIATED</small>";
-    window.setTimeout(() => {
-      document.querySelector("#moon").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-    }, reducedMotion ? 0 : 1050);
+  function render() {
+    const p = still.matches ? 0 : range(-track.getBoundingClientRect().top, 0, track.offsetHeight - stage.offsetHeight);
+    const h = stage.offsetHeight, fire = range(p, .03, .16), lift = range(p, .16, .65) ** 2;
+    const shake = p > .08 && p < .3 ? Math.sin(p * 900) * 1.5 : 0;
+    $(".rocket").style.transform = `translate(${shake}px, ${-lift * .28 * h - range(p, .68, .86) * h}px)`;
+    $(".fire").style.opacity = fire;
+    $(".fire").style.transform = `scale(${1 + lift * .4}, ${fire * (1 + lift)})`;
+    $(".smoke").style.opacity = fire * (1 - range(p, .45, .6));
+    $(".smoke").style.transform = `scale(${1 + range(p, .08, .5) * 1.6})`;
+    $(".pad").style.transform = `translateY(${range(p, .22, .7) * h}px)`;
+    $(".space").style.opacity = range(p, .35, .68);
+    $(".luna").style.opacity = range(p, .8, .97);
+    const fade = small.matches ? 1 : 1 - range(p, .06, .24);
+    hud.style.opacity = fade;
+    hud.style.visibility = fade ? "visible" : "hidden";
   }
 
-  launchButton.addEventListener("click", beginLaunch);
-
-  // The first page remains still until the visitor scrolls down.
-  window.addEventListener("wheel", (event) => {
-    if (!launched && window.scrollY < 20 && event.deltaY > 8) beginLaunch();
-  }, { passive: true });
-  window.addEventListener("touchstart", () => {
-    if (!launched && window.scrollY < 20) {
-      const onTouchMove = (event) => {
-        if (event.touches[0].clientY < window.innerHeight * .8) {
-          beginLaunch();
-          window.removeEventListener("touchmove", onTouchMove);
-        }
-      };
-      window.addEventListener("touchmove", onTouchMove, { passive: true });
-    }
-  }, { passive: true });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const current = entry.target.dataset.scene;
-      navLinks.forEach((link) => link.classList.toggle("active", link.dataset.nav === current));
-    });
-  }, { threshold: 0.48 });
-  scenes.forEach((scene) => observer.observe(scene));
-
-  function updateProgress() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-    progressBar.style.width = progress + "%";
+  function place() {
+    if (small.matches) section.prepend(hud); else stage.append(hud);
+    render();
   }
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
 
-  // Direct navigation remains available to visitors who prefer to skip the animation.
-  navLinks.forEach((link) => link.addEventListener("click", () => {
-    if (link.dataset.nav !== "earth") launched = true;
-  }));
+  const stop = () => { cancelAnimationFrame(auto); auto = 0; };
+  button.addEventListener("click", () => {
+    if (still.matches) return $("#moon").scrollIntoView();
+    stop();
+    const from = scrollY, to = track.getBoundingClientRect().bottom + scrollY - stage.offsetHeight, start = performance.now();
+    const step = (now) => {
+      const t = range(now - start, 0, 5000);
+      scrollTo({ top: from + (to - from) * t, behavior: "instant" });
+      auto = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    auto = requestAnimationFrame(step);
+  });
+  ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
+  document.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", stop));
+
+  const links = document.querySelectorAll("[data-nav]");
+  const observer = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.dataset.nav === e.target.dataset.scene));
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll("[data-scene]").forEach((s) => observer.observe(s));
+
+  addEventListener("scroll", render, { passive: true });
+  addEventListener("resize", render);
+  small.addEventListener("change", place);
+  place();
 })();
