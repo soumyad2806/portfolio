@@ -21,7 +21,7 @@
     $(".ship").style.opacity = 1 - range(p, .8, .9);
     button.style.opacity = 1 - range(p, .05, .12);
     button.style.visibility = p > .12 ? "hidden" : "visible";
-    const fade = small.matches ? 1 : 1 - range(p, .06, .24);
+    const fade = small.matches ? 1 : 1 - range(p, .55, .82);
     hud.style.opacity = fade;
     hud.style.visibility = fade ? "visible" : "hidden";
   }
