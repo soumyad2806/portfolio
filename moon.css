@@ -1,5 +1,10 @@
-.moon{--u:min(.0598vw,.1063vh);position:relative;height:100vh;height:100svh;overflow:hidden;background:#080e19;color:#fff;font-family:Barlow,sans-serif}
-.moon-art{position:absolute;right:0;bottom:calc(var(--u)*75);width:max(100vw,calc((100vh - var(--u)*225)*2.335));aspect-ratio:1672/716;background:url(assets/lunar.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 12%,#000 92%,#0000);mask:linear-gradient(#0000,#000 12%,#000 92%,#0000)}
+.moon{--u:min(.0598vw,.1063vh);position:relative;height:300vh;background:#080e19;color:#fff;font-family:Barlow,sans-serif}
+.moon-art{position:absolute;right:0;bottom:calc(var(--u)*75);width:max(100vw,calc((100vh - var(--u)*225)*2.335));aspect-ratio:1672/716;}
+.moon-art:before{content:"";position:absolute;inset:0;background:url(assets/lunar.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 12%,#000 92%,#0000);mask:linear-gradient(#0000,#000 12%,#000 92%,#0000)}
+.moon-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.lander{position:absolute;left:52.93%;top:23.04%;width:22.73%;height:55.17%;will-change:transform}.lander img{position:relative;width:100%;height:100%}
+.lander i{position:absolute;top:88%;left:35%;width:24%;height:65%;opacity:0;transform-origin:top;filter:blur(3px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#bfe2ff 30%,#4f9dff88 52%,#0000 72%)}
+.dust{position:absolute;left:45%;width:36%;top:65%;height:14%;opacity:0;filter:blur(7px);background:radial-gradient(closest-side,#d5d9e0cc,#9aa0aa77 55%,#0000)}
 .moon p,.moon h2,.moon h3,.moon ul,.moon blockquote{margin:0;padding:0;list-style:none}
 .moon-copy{position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*152);width:calc(var(--u)*565);font-size:calc(var(--u)*17)}
 .moon .tag,.moon h3{color:#6cc4ff;font-size:calc(var(--u)*17);font-weight:600;letter-spacing:.08em}
@@ -19,8 +24,10 @@
 .explore span{display:block;font-size:2em;line-height:.8;color:#fff}
 .launch .luna{background:url(assets/lunar.webp) center bottom/cover,#080e19}.launch .luna img{display:none}
 @media(max-width:900px),(orientation:portrait){
-.moon{--u:1px;height:auto;padding:130px 20px 30px}
+.moon{--u:1px;height:auto;padding:130px 20px 30px;overflow:hidden}.moon-stage{position:static;height:auto;display:flex;flex-direction:column}
 .moon-copy{position:static;width:auto;font-size:15px}.moon h2{font-size:clamp(28px,8vw,46px)}.moon .sub{font-size:19px}.moon .bio,.moon h3{font-size:15px}
 .acad{grid-template-columns:1fr}.moon .roles{grid-template-columns:1fr 1fr;gap:12px 0;font-size:13px}.log em{position:static;display:inline-block;margin-top:4px}
-.moon-art{position:relative;bottom:auto;width:auto;margin:20px -20px 0;aspect-ratio:4/3;background-size:cover;background-position:86% center;display:flex}
-.moon{display:flex;flex-direction:column}.moon-art{order:2;flex:none}.moon blockquote{position:static;order:3;margin:12px 0}.explore{position:static;transform:none;order:4}}
+.moon-art{position:relative;bottom:auto;width:170vw;margin:20px 0 0 calc(-20px - 62vw)}
+.moon-art{order:2;flex:none}.moon blockquote{position:static;order:3;margin:12px 0}.explore{position:static;transform:none;order:4}}
+
+@media(prefers-reduced-motion:reduce){.moon{height:auto}.moon-stage{position:relative}}

@@ -26,6 +26,21 @@
     hud.style.visibility = fade ? "visible" : "hidden";
   }
 
+  const moon = $(".moon");
+  function renderMoon() {
+    const vh = innerHeight, art = $(".moon-art"), H = art.offsetHeight;
+    const q = vh - (small.matches ? art : moon).getBoundingClientRect().top, T = vh + H;
+    const d = still.matches ? 1 : small.matches ? range(q, .15 * T, .55 * T) : range(q, .4 * vh, 1.6 * vh);
+    const l = still.matches ? 0 : small.matches ? range(q, .7 * T, .98 * T) : range(q, 2.2 * vh, 3 * vh);
+    const y = -((1 - d) ** 2) * H - l ** 2 * 1.3 * H;
+    const thrust = l > 0 ? Math.min(1, l * 6) : d > 0 ? 1 - range(d, .92, 1) : 0;
+    $(".lander").style.transform = `translateY(${y}px)`;
+    $(".lander i").style.opacity = thrust;
+    $(".lander i").style.transform = `scaleY(${thrust * (1 + l)})`;
+    $(".dust").style.opacity = thrust * (1 - range(-y, 0, .35 * H));
+    $(".dust").style.transform = `scale(${1 + (l || d) * .5})`;
+  }
+
   function place() {
     if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
     render();
@@ -53,7 +68,10 @@
   document.querySelectorAll("[data-scene]").forEach((s) => observer.observe(s));
 
   addEventListener("scroll", render, { passive: true });
+  addEventListener("scroll", renderMoon, { passive: true });
+  addEventListener("resize", renderMoon);
   addEventListener("resize", render);
   small.addEventListener("change", place);
   place();
+  renderMoon();
 })();
