@@ -22,5 +22,5 @@
 .moon{--u:1px;height:auto;padding:130px 20px 30px}
 .moon-copy{position:static;width:auto;font-size:15px}.moon h2{font-size:clamp(28px,8vw,46px)}.moon .sub{font-size:19px}.moon .bio,.moon h3{font-size:15px}
 .acad{grid-template-columns:1fr}.moon .roles{grid-template-columns:1fr 1fr;gap:12px 0;font-size:13px}.log em{position:static;display:inline-block;margin-top:4px}
-.moon-art{position:relative;bottom:auto;width:auto;margin:20px -20px 0;aspect-ratio:4/3;background-size:cover;background-position:72% center;display:flex}
+.moon-art{position:relative;bottom:auto;width:auto;margin:20px -20px 0;aspect-ratio:4/3;background-size:cover;background-position:86% center;display:flex}
 .moon{display:flex;flex-direction:column}.moon-art{order:2;flex:none}.moon blockquote{position:static;order:3;margin:12px 0}.explore{position:static;transform:none;order:4}}
