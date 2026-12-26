@@ -15,16 +15,19 @@
     $(".fire").style.transform = `scale(${1 + lift * .4}, ${fire * (1 + lift)})`;
     $(".smoke").style.opacity = fire * (1 - range(p, .45, .6));
     $(".smoke").style.transform = `scale(${1 + range(p, .08, .5) * 1.6})`;
-    $(".pad").style.transform = `translateY(${range(p, .22, .7) * h}px)`;
+    $(".scenery").style.transform = `translateY(${range(p, .22, .7) * h}px)`;
     $(".space").style.opacity = range(p, .35, .68);
     $(".luna").style.opacity = range(p, .8, .97);
+    $(".ship").style.opacity = 1 - range(p, .8, .9);
+    button.style.opacity = 1 - range(p, .05, .12);
+    button.style.visibility = p > .12 ? "hidden" : "visible";
     const fade = small.matches ? 1 : 1 - range(p, .06, .24);
     hud.style.opacity = fade;
     hud.style.visibility = fade ? "visible" : "hidden";
   }
 
   function place() {
-    if (small.matches) section.prepend(hud); else stage.append(hud);
+    if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
     render();
   }
 
