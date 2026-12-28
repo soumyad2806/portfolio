@@ -1,7 +1,7 @@
 .mars{--u:min(.0598vw,.1063vh);position:relative;z-index:3;min-height:100vh;min-height:100svh;overflow:hidden;background:#0b0807;color:#fff;font-family:Barlow,sans-serif}
 .mars-art{position:absolute;right:0;bottom:calc(var(--u)*75);width:max(100vw,calc((100vh - var(--u)*225)*2.335));aspect-ratio:1672/716}
 .mars-art:before{content:"";position:absolute;inset:0;background:url(assets/mars.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 10%,#000 92%,#0000);mask:linear-gradient(#0000,#000 10%,#000 92%,#0000)}
-.mars-ship{position:absolute;left:68.7%;top:46%;height:15%}
+.mars-ship{position:absolute;left:68.7%;top:46%;height:15%;aspect-ratio:150/486}
 .mars p,.mars h2,.mars h3,.mars ul,.mars blockquote,.mars figure{margin:0;padding:0;list-style:none}
 .mars-copy{position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*150);width:calc(var(--u)*732);font-size:calc(var(--u)*17)}
 .mars .tag,.mars h3{color:#6cc4ff;font-size:calc(var(--u)*17);font-weight:600;letter-spacing:.08em}.mars h3 small{float:right;color:#a9bdd6;font-weight:400;letter-spacing:0;font-size:.8em}
@@ -26,5 +26,8 @@
 .cards{grid-template-columns:1fr}.mars .extra{grid-template-columns:1fr 1fr;gap:12px 0}
 .mars aside{position:static;width:auto;font-size:15px}.mars blockquote{position:static;margin:14px 0}
 .mars-art{position:relative;bottom:auto;flex:none;width:200vw;margin:20px 0 0 calc(-16px - 100vw)}
-.mars .explore{position:static;transform:none}}
+.mars .explore{position:static;transform:none}.mars-stage{display:flex;flex-direction:column}}
 .mars .cards{clear:both}
+.to-mars{z-index:2;visibility:hidden}.to-mars .v-earth{width:60vmax;left:-18vmax;bottom:-36vmax}
+@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.moon{height:640vh}.mars{height:260vh;min-height:0;margin-top:-160vh;overflow:visible;background:none;pointer-events:none}.mars-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#0b0807;pointer-events:auto}}
+.mars-ship img{position:relative;width:100%;height:100%}.mars-ship i{position:absolute;left:24%;width:52%;top:90%;height:60%;filter:blur(2px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#ffd36a 30%,#ff6a1a88 52%,#0000 72%)}
