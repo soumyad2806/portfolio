@@ -2,8 +2,8 @@
 .moon-art{position:absolute;right:0;bottom:calc(var(--u)*75);width:max(100vw,calc((100vh - var(--u)*225)*2.335));aspect-ratio:1672/716;}
 .moon-art:before{content:"";position:absolute;inset:0;background:url(assets/lunar.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 12%,#000 92%,#0000);mask:linear-gradient(#0000,#000 12%,#000 92%,#0000)}
 .moon-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.lander{position:absolute;left:52.93%;top:23.04%;width:22.73%;height:55.17%;will-change:transform}.lander img{position:relative;width:100%;height:100%}
-.lander i{position:absolute;top:88%;left:35%;width:24%;height:65%;opacity:0;transform-origin:top;filter:blur(3px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#bfe2ff 30%,#4f9dff88 52%,#0000 72%)}
+.lander{position:absolute;left:59.33%;top:15.6%;width:8.13%;height:61.45%;will-change:transform}.lander img{position:relative;width:100%;height:100%}
+.lander i{position:absolute;top:90%;left:24%;width:52%;height:65%;opacity:0;transform-origin:top;filter:blur(3px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#bfe2ff 30%,#4f9dff88 52%,#0000 72%)}
 .dust{position:absolute;left:45%;width:36%;top:65%;height:14%;opacity:0;filter:blur(7px);background:radial-gradient(closest-side,#d5d9e0cc,#9aa0aa77 55%,#0000)}
 .moon p,.moon h2,.moon h3,.moon ul,.moon blockquote{margin:0;padding:0;list-style:none}
 .moon-copy{position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*152);width:calc(var(--u)*565);font-size:calc(var(--u)*17)}
@@ -33,4 +33,4 @@
 @media(prefers-reduced-motion:reduce){.moon{height:auto}.moon-stage{position:relative}}
 .moon-art:before{transform:translateY(var(--drop,0px))}
 @media(min-width:901px) and (orientation:landscape){.moon-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080e19 20%,#080e1900 48%)}.moon-copy,.moon blockquote,.explore{z-index:1}}
-@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.track{height:260vh}.moon{height:380vh;margin-top:-160vh;z-index:2;background:none;pointer-events:none}.moon-stage{background:#080e19;pointer-events:auto}}
+@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.moon{height:380vh;margin-top:-160vh;z-index:2;background:none;pointer-events:none}.moon-stage{background:#080e19;pointer-events:auto}}
