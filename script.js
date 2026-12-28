@@ -65,11 +65,13 @@
     ioStage.style.opacity = ioShow;
     ioStage.style.visibility = ioShow ? "visible" : "hidden";
     const di = still.matches ? 1 : merged() ? range(qi, 1.3 * vh, 2.2 * vh) : range(vh - $(".io-art").getBoundingClientRect().top, .3 * vh, .95 * vh);
-    $(".io-ship").style.transform = `translateY(${-((1 - di) ** 2) * $(".io-art").offsetHeight}px)`;
-    $(".io-ship i").style.opacity = 1 - range(di, .9, 1);
+    const li = merged() ? range(qi, 2.5 * vh, 3.2 * vh) : 0;
+    $(".io-ship").style.transform = `translateY(${-((1 - di) ** 2 + li ** 2 * .6) * $(".io-art").offsetHeight}px)`;
+    $(".io-ship i").style.opacity = li > 0 ? Math.min(1, li * 6) : 1 - range(di, .9, 1);
+    const retShow = descent(vh);
     let current = "earth";
     document.querySelectorAll("[data-scene]").forEach((s) => {
-      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5) && (s !== mars || marsShow > .5) && (s !== io || ioShow > .5)) current = s.dataset.scene;
+      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5) && (s !== mars || marsShow > .5) && (s !== io || ioShow > .5) && (s !== ret || retShow > .5)) current = s.dataset.scene;
     });
     links.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
     $(".lander").style.transform = `translateY(${y}px)`;
@@ -108,6 +110,36 @@
 
   const landedIo = () => $(".iop").getBoundingClientRect().top + scrollY + (merged() ? 1.3 * innerHeight : 0);
 
+  // Re-entry: space, atmosphere, cloud cover, then splashdown in the Arabian Sea.
+  const ret = $(".ret"), retStage = $(".ret-stage");
+  function descent(vh) {
+    const r = ret.getBoundingClientRect();
+    const p = still.matches ? 1 : range(-r.top, 0, r.height - vh);
+    const show = merged() ? range(vh - r.top, vh, 1.4 * vh) : 1;
+    retStage.style.opacity = show;
+    retStage.style.visibility = show ? "visible" : "hidden";
+    const set = (q, o, t = "none") => { $(q).style.opacity = o; $(q).style.transform = t; };
+    set(".r-space", 1 - range(p, .5, .6));
+    set(".r-glow", range(p, .18, .32) * (1 - range(p, .5, .6)));
+    set(".r-ship", 1 - range(p, .14, .24), `translate(${-30 * range(p, .12, .26)}vw, ${range(p, 0, .26) * 18}vh) rotate(${155 + 20 * p}deg)`);
+    const drop = range(p, .14, .62);
+    set(".r-capsule", range(p, .12, .2) * (1 - range(p, .6, .66)), `translate(${Math.sin(p * 400) * range(p, .22, .3) * (1 - range(p, .44, .52)) * 3}px, ${-8 + 14 * drop}vh) scale(${.7 + .3 * drop})`);
+    set(".r-capsule i", range(p, .22, .32) * (1 - range(p, .44, .54)));
+    const cloud = range(p, .4, .72);
+    set(".r-cloud.one", range(p, .4, .48) * (1 - range(p, .62, .72)), `translateY(${55 - 130 * cloud}vh) scale(1.5)`);
+    set(".r-cloud.two", range(p, .44, .54) * (1 - range(p, .64, .74)), `translateY(${90 - 165 * cloud}vh) scale(-2, 1.8)`);
+    const fall = range(p, .58, .84);
+    set(".r-chutes", range(p, .58, .64), `translateY(${-((1 - fall) ** 1.6) * 62}%)`);
+    set(".r-splash", range(p, .82, .86), `scale(${.6 + .4 * range(p, .82, .9)})`);
+    $(".r-chutes").classList.toggle("float", p > .86 && !still.matches);
+    const done = range(p, .86, .95);
+    set(".r-final", done, `translateY(${(1 - done) * 24}px)`);
+    $(".r-final").style.visibility = done ? "visible" : "hidden";
+    return show;
+  }
+
+  const landedReturn = () => ret.getBoundingClientRect().top + scrollY + ret.offsetHeight - innerHeight;
+
   function place() {
     if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
     render();
@@ -128,9 +160,9 @@
   ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
   document.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", (e) => {
     stop();
-    if (!["#moon", "#mars", "#io"].includes(a.hash)) return;
+    if (!["#moon", "#mars", "#io", "#return"].includes(a.hash)) return;
     e.preventDefault();
-    scrollTo({ top: a.hash === "#moon" ? landed() : a.hash === "#mars" ? landedMars() : landedIo(), behavior: "instant" });
+    scrollTo({ top: a.hash === "#moon" ? landed() : a.hash === "#mars" ? landedMars() : a.hash === "#io" ? landedIo() : landedReturn(), behavior: "instant" });
   }));
 
   const links = document.querySelectorAll("[data-nav]");
