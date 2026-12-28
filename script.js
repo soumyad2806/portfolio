@@ -66,6 +66,12 @@
     $(".dust").style.transform = `scale(${1 + (l || d) * .5})`;
   }
 
+  // The same ship touches down in the distance as Mars scrolls into view.
+  function renderMars() {
+    const art = $(".mars-art"), d = still.matches ? 1 : range(innerHeight - art.getBoundingClientRect().top, .3 * innerHeight, .95 * innerHeight);
+    $(".mars-ship").style.transform = `translateY(${-((1 - d) ** 2) * art.offsetHeight}px)`;
+  }
+
   function place() {
     if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
     render();
@@ -100,4 +106,7 @@
   small.addEventListener("change", place);
   place();
   renderMoon();
+  addEventListener("scroll", renderMars, { passive: true });
+  addEventListener("resize", renderMars);
+  renderMars();
 })();
