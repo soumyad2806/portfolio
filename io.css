@@ -2,7 +2,7 @@
 .io-stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:#120a06}
 .io-art{position:absolute;right:0;bottom:calc(var(--u)*71);width:max(100vw,calc((100vh - var(--u)*206)*2.275));aspect-ratio:1672/735}
 .io-art:before{content:"";position:absolute;inset:0;background:url(assets/io.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(#0000,#000 8%,#000 92%,#0000)}
-.io-ship{left:70.2%;top:63%;height:22%}
+.io-ship{left:33.5%;top:28%;height:60%}
 .iop p,.iop h2,.iop h3,.iop ul{margin:0;padding:0;list-style:none}
 .io-copy{position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*195);width:calc(var(--u)*425);font-size:calc(var(--u)*19)}
 .io-tag{display:inline-block;border:1px solid #a9652e;padding:4px 14px;color:#ffb066;letter-spacing:.15em;font-size:calc(var(--u)*14)}

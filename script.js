@@ -59,7 +59,7 @@
     const marsShow = merged() ? range(qm, vh, 1.5 * vh) : 1;
     marsStage.style.opacity = marsShow;
     marsStage.style.visibility = marsShow ? "visible" : "hidden";
-    cruise(".to-io", qm + .3 * vh, vh, 19.5, .35);
+    cruise(".to-io", qm + .3 * vh, vh, 5, 1);
     const io = $(".iop"), ioStage = $(".io-stage"), qi = vh - io.getBoundingClientRect().top;
     const ioShow = merged() ? range(qi, vh, 1.5 * vh) : 1;
     ioStage.style.opacity = ioShow;
@@ -101,7 +101,7 @@
     set(".sun", `translate(${-3 * u}vw, ${5 * u}vh) scale(${1 - .35 * u})`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.15 + u * u})`);
-    set(".v-rocket", `translate(${x0 - (x0 - 5) * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${(s0 + (1 - s0) * range(u, 0, .2)) * (1 - .65 * go)})`);
+    set(".v-rocket", `translate(${x0 - (x0 - 5) * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${(s0 + (1 - s0) * range(u, 0, .2)) * (1 - .15 * go)})`);
     const j = root.querySelector(".v-jupiter");
     if (j) j.style.transform = `scale(${.35 + .75 * u})`;
   }
