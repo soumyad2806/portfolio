@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'><pattern id="c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#24406e"/><path d="M0 0H8M0 0V8" stroke="#8fb4e8" stroke-width=".8"/></pattern><g stroke='#c9a86a' fill='url(#c)'>
+<rect x='8' y='8' width='26' height='70'/><rect x='8' y='102' width='26' height='70'/><path d='M21 78V102' stroke='#ccd'/>
+<rect x='40' y='8' width='26' height='70'/><rect x='40' y='102' width='26' height='70'/><path d='M53 78V102' stroke='#ccd'/>
+<rect x='246' y='8' width='26' height='70'/><rect x='246' y='102' width='26' height='70'/><path d='M259 78V102' stroke='#ccd'/>
+<rect x='278' y='8' width='26' height='70'/><rect x='278' y='102' width='26' height='70'/><path d='M291 78V102' stroke='#ccd'/>
+</g><g fill='#d9dee8' stroke='#6b7486'><rect x='6' y='86' width='308' height='8'/><rect x='146' y='40' width='28' height='62' rx='12'/><rect x='149' y='100' width='22' height='48' rx='9'/><rect x='112' y='104' width='96' height='20' rx='9'/><path d='M96 90L82 132H108L118 90ZM204 90L214 132H240L226 90Z' fill='#eef1f6'/></g></svg>

@@ -53,3 +53,8 @@ aside{position:absolute;right:calc(var(--u)*29);top:calc(var(--u)*202);width:cal
 .voyage .v-craft i{background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#bfe2ff 30%,#4f9dff88 52%,#0000 72%)}
 @media(prefers-reduced-motion:no-preference){.track{height:460vh}}
 @media(prefers-reduced-motion:reduce){.voyage{display:none}}
+.space,.voyage{background:url(assets/stars.webp) center/cover,#040914}
+.v-sky{inset:0}.v-sky>*{position:absolute}
+.sun{left:4%;top:19%;width:11vmin;height:11vmin;border-radius:50%;background:radial-gradient(circle,#fff 45%,#ffe9a8 62%,#ffb638 100%);box-shadow:0 0 3vmin 1.5vmin #ffd071cc,0 0 12vmin 7vmin #ff9a2b55,0 0 30vmin 16vmin #ff8a1f22}
+.iss{width:clamp(130px,19vw,340px);left:10%;top:36%;filter:drop-shadow(0 0 8px #9cc4ff66)}
+.sat{width:clamp(70px,9vw,170px);filter:drop-shadow(0 0 6px #9cc4ff55)}.sat.one{right:6%;bottom:20%}.sat.two{left:66%;top:23%;width:clamp(48px,5.5vw,100px);opacity:.85}

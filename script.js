@@ -14,6 +14,10 @@
     const sep = range(u, .3, .55), go = range(u, .6, 1);
     const set = (q, transform, opacity = 1) => { $(q).style.transform = transform; $(q).style.opacity = opacity; };
     $(".voyage").style.opacity = show;
+    set(".sun", `translate(${-3 * u}vw, ${5 * u}vh)`);
+    set(".iss", `translate(${7 * u}vw, ${2 * u}vh) rotate(${-12 + 8 * u}deg)`);
+    set(".sat.one", `translate(${-20 * u}vw, ${-8 * u}vh) rotate(${18 + 25 * u}deg)`);
+    set(".sat.two", `translate(${-10 * u}vw, ${7 * u}vh) rotate(${-24 - 15 * u}deg)`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.18 + .95 * u * u})`);
     set(".v-rocket", `translate(${5 * u}vw, ${-4 * u}vh) rotate(38deg)`);
