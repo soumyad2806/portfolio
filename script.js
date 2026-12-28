@@ -11,13 +11,18 @@
     if (still.matches) return 0;
     const s = -track.getBoundingClientRect().top, vh = innerHeight;
     const show = range(s, 1.15 * vh, 1.5 * vh), u = range(s, 1.3 * vh, 3.4 * vh);
-    const go = range(u, .6, 1);
+    const sep = range(u, .3, .55), go = range(u, .6, 1);
     const set = (q, transform, opacity = 1) => { $(q).style.transform = transform; $(q).style.opacity = opacity; };
     $(".voyage").style.opacity = show;
     set(".sun", `translate(${-3 * u}vw, ${5 * u}vh)`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.18 + .95 * u * u})`);
-    set(".v-rocket", `translate(${5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .12) * (1 - go)}deg) scale(${1 - .65 * go})`);
+    set(".v-rocket", `translate(${5 * u}vw, ${-4 * u}vh) rotate(${38 * range(u, 0, .12)}deg)`);
+    set(".v-rocket .low", `translateY(${sep * 45}vh) rotate(${sep * 40}deg)`, 1 - range(u, .45, .6));
+    set(".v-rocket .top", `translateY(${-sep * 22}vh) rotate(${-sep * 30}deg)`, 1 - range(u, .38, .52));
+    set(".v-rocket i", "none", 1 - range(u, .28, .32));
+    set(".v-craft", `translate(${go * 12}vw, ${-go * 10}vh) scale(${.55 + .4 * sep - .7 * go})`, range(u, .36, .46));
+    set(".v-craft i", "none", range(u, .55, .65));
     return show;
   }
 
@@ -59,7 +64,7 @@
     const marsShow = merged() ? range(qm, vh, 1.5 * vh) : 1;
     marsStage.style.opacity = marsShow;
     marsStage.style.visibility = marsShow ? "visible" : "hidden";
-    cruise(".to-io", qm + .3 * vh, vh, 19.5, .35);
+    cruise(".to-io", qm + .3 * vh, vh, 5, 1);
     const io = $(".iop"), ioStage = $(".io-stage"), qi = vh - io.getBoundingClientRect().top;
     const ioShow = merged() ? range(qi, vh, 1.5 * vh) : 1;
     ioStage.style.opacity = ioShow;
@@ -101,7 +106,7 @@
     set(".sun", `translate(${-3 * u}vw, ${5 * u}vh) scale(${1 - .35 * u})`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.15 + u * u})`);
-    set(".v-rocket", `translate(${x0 - (x0 - 5) * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${(s0 + (1 - s0) * range(u, 0, .2)) * (1 - .65 * go)})`);
+    set(".v-craft", `translate(${x0 - (x0 - 5) * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${18 * range(u, 0, .15) * (1 - go)}deg) scale(${(s0 + (1 - s0) * range(u, 0, .2)) * (1 - .15 * go)})`);
     const j = root.querySelector(".v-jupiter");
     if (j) j.style.transform = `scale(${.35 + .75 * u})`;
   }
@@ -121,7 +126,7 @@
     const set = (q, o, t = "none") => { $(q).style.opacity = o; $(q).style.transform = t; };
     set(".r-space", 1 - range(p, .5, .6));
     set(".r-glow", range(p, .18, .32) * (1 - range(p, .5, .6)));
-    set(".r-ship", 1 - range(p, .14, .24), `translate(${-30 * range(p, .12, .26)}vw, ${range(p, 0, .26) * 18}vh) rotate(${155 + 20 * p}deg)`);
+    set(".r-ship", 1 - range(p, .14, .24), `translate(${-30 * range(p, .12, .26)}vw, ${range(p, 0, .26) * 18}vh) rotate(${-8 + 30 * p}deg)`);
     const drop = range(p, .14, .62);
     set(".r-capsule", range(p, .12, .2) * (1 - range(p, .6, .66)), `translate(${Math.sin(p * 400) * range(p, .22, .3) * (1 - range(p, .44, .52)) * 3}px, ${-8 + 14 * drop}vh) scale(${.7 + .3 * drop})`);
     set(".r-capsule i", range(p, .22, .32) * (1 - range(p, .44, .54)));
