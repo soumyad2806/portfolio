@@ -11,21 +11,13 @@
     if (still.matches) return 0;
     const s = -track.getBoundingClientRect().top, vh = innerHeight;
     const show = range(s, 1.15 * vh, 1.5 * vh), u = range(s, 1.3 * vh, 3.4 * vh);
-    const sep = range(u, .3, .55), go = range(u, .6, 1);
+    const go = range(u, .6, 1);
     const set = (q, transform, opacity = 1) => { $(q).style.transform = transform; $(q).style.opacity = opacity; };
     $(".voyage").style.opacity = show;
     set(".sun", `translate(${-3 * u}vw, ${5 * u}vh)`);
-    set(".iss", `translate(${7 * u}vw, ${2 * u}vh) rotate(${-12 + 8 * u}deg)`);
-    set(".sat.one", `translate(${-20 * u}vw, ${-8 * u}vh) rotate(${18 + 25 * u}deg)`);
-    set(".sat.two", `translate(${-10 * u}vw, ${7 * u}vh) rotate(${-24 - 15 * u}deg)`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.18 + .95 * u * u})`);
-    set(".v-rocket", `translate(${5 * u}vw, ${-4 * u}vh) rotate(38deg)`);
-    set(".v-rocket .low", `translateY(${sep * 45}vh) rotate(${sep * 40}deg)`, 1 - range(u, .45, .6));
-    set(".v-rocket .top", `translateY(${-sep * 22}vh) rotate(${-sep * 30}deg)`, 1 - range(u, .38, .52));
-    set(".v-rocket i", "none", 1 - range(u, .28, .32));
-    set(".v-craft", `translate(${go * 12}vw, ${-go * 10}vh) scale(${.55 + .4 * sep - .7 * go})`, range(u, .36, .46));
-    set(".v-craft i", "none", range(u, .55, .65));
+    set(".v-rocket", `translate(${5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .12) * (1 - go)}deg) scale(${1 - .65 * go})`);
     return show;
   }
 

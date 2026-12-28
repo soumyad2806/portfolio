@@ -46,15 +46,12 @@ aside{position:absolute;right:calc(var(--u)*29);top:calc(var(--u)*202);width:cal
 .voyage{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;background:radial-gradient(1px 1px at 30% 40%,#fff,#0000) 0 0/210px 190px,radial-gradient(1px 1px at 80% 20%,#cde,#0000) 0 0/330px 270px,#040914}
 .voyage>*{position:absolute}
 .v-earth{width:90vmax;left:-28vmax;bottom:-58vmax}.v-moon{width:52vmin;right:8%;top:16%}
-.v-rocket{left:46%;top:24%;height:56vh;aspect-ratio:88/486}
-.v-rocket img{position:absolute;inset:0;width:100%;height:100%}.v-rocket .top{clip-path:inset(0 0 72% 0)}.v-rocket .low{clip-path:inset(28% 0 0 0)}
-.v-craft{left:38%;top:28%;height:42vh;aspect-ratio:380/395}.v-craft img{position:relative;width:100%;height:100%}
+.v-rocket{left:46%;top:24%;height:56vh;aspect-ratio:150/486}
+.v-rocket img{position:relative;width:100%;height:100%}
 .voyage i{position:absolute;left:30%;width:40%;top:88%;height:45%;filter:blur(3px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#ffd36a 30%,#ff6a1a88 52%,#0000 72%)}
-.voyage .v-craft i{background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#bfe2ff 30%,#4f9dff88 52%,#0000 72%)}
 @media(prefers-reduced-motion:no-preference){.track{height:460vh}}
 @media(prefers-reduced-motion:reduce){.voyage{display:none}}
 .space,.voyage{background:url(assets/stars.webp) center/cover,#040914}
 .v-sky{inset:0}.v-sky>*{position:absolute}
 .sun{left:4%;top:19%;width:11vmin;height:11vmin;border-radius:50%;background:radial-gradient(circle,#fff 45%,#ffe9a8 62%,#ffb638 100%);box-shadow:0 0 3vmin 1.5vmin #ffd071cc,0 0 12vmin 7vmin #ff9a2b55,0 0 30vmin 16vmin #ff8a1f22}
-.iss{width:clamp(130px,19vw,340px);left:10%;top:36%;filter:drop-shadow(0 0 8px #9cc4ff66)}
-.sat{width:clamp(70px,9vw,170px);filter:drop-shadow(0 0 6px #9cc4ff55)}.sat.one{right:6%;bottom:20%}.sat.two{left:66%;top:23%;width:clamp(48px,5.5vw,100px);opacity:.85}
+.rocket{left:60.53%;width:8.97%}.fire,.voyage i{top:90%;left:24%;width:52%}
