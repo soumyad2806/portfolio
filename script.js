@@ -47,16 +47,21 @@
     const vh = innerHeight, art = $(".moon-art"), H = art.offsetHeight;
     const q = vh - (small.matches ? art : moon).getBoundingClientRect().top, T = vh + H;
     const d = still.matches ? 1 : small.matches ? range(q, .15 * T, .55 * T) : range(q, 1.4 * vh, 2.5 * vh);
-    const l = still.matches ? 0 : small.matches ? range(q, .7 * T, .98 * T) : range(q, 2.9 * vh, 3.8 * vh);
+    const l = still.matches ? 0 : small.matches ? range(q, .7 * T, .98 * T) : range(q, 2.9 * vh, 3.7 * vh);
     const y = -((1 - d) ** 2) * H - l ** 2 * (merged() ? .3 : 1.3) * H;
     const thrust = l > 0 ? Math.min(1, l * 6) : d > 0 ? 1 - range(d, .92, 1) : 0;
     const show = merged() ? range(-track.getBoundingClientRect().top, 3.1 * vh, 3.6 * vh) : 1;
     stageM.style.opacity = show;
     stageM.style.visibility = show ? "visible" : "hidden";
     stageM.style.setProperty("--drop", merged() ? `${l ** 2 * .6 * H}px` : "0px");
+    cruise(q, vh);
+    const mars = $(".mars"), marsStage = $(".mars-stage"), qm = vh - mars.getBoundingClientRect().top;
+    const marsShow = merged() ? range(qm, vh, 1.5 * vh) : 1;
+    marsStage.style.opacity = marsShow;
+    marsStage.style.visibility = marsShow ? "visible" : "hidden";
     let current = "earth";
     document.querySelectorAll("[data-scene]").forEach((s) => {
-      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5)) current = s.dataset.scene;
+      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5) && (s !== mars || marsShow > .5)) current = s.dataset.scene;
     });
     links.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
     $(".lander").style.transform = `translateY(${y}px)`;
@@ -65,6 +70,30 @@
     $(".dust").style.opacity = thrust * (1 - range(-y, 0, .35 * H));
     $(".dust").style.transform = `scale(${1 + (l || d) * .5})`;
   }
+
+  // The same ship touches down in the distance as Mars scrolls into view.
+  function renderMars() {
+    const art = $(".mars-art"), vh = innerHeight;
+    const d = still.matches ? 1 : merged() ? range(vh - $(".mars").getBoundingClientRect().top, 1.3 * vh, 2.2 * vh) : range(vh - art.getBoundingClientRect().top, .3 * vh, .95 * vh);
+    $(".mars-ship").style.transform = `translateY(${-((1 - d) ** 2) * art.offsetHeight}px)`;
+    $(".mars-ship i").style.opacity = 1 - range(d, .9, 1);
+  }
+
+  // Moon-to-Mars cruise, built the same way as the Earth-to-Moon one.
+  function cruise(q, vh) {
+    const root = $(".to-mars");
+    const show = merged() ? range(q, 3.35 * vh, 3.75 * vh) : 0;
+    const u = range(q, 3.5 * vh, 5.8 * vh), go = range(u, .6, 1);
+    const set = (s, transform) => { root.querySelector(s).style.transform = transform; };
+    root.style.opacity = show;
+    root.style.visibility = show ? "visible" : "hidden";
+    set(".sun", `translate(${-3 * u}vw, ${5 * u}vh) scale(${1 - .35 * u})`);
+    set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
+    set(".v-moon", `scale(${.15 + u * u})`);
+    set(".v-rocket", `translate(${13 - 8 * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${1 - .65 * go})`);
+  }
+
+  const landedMars = () => $(".mars").getBoundingClientRect().top + scrollY + (merged() ? 1.3 * innerHeight : 0);
 
   function place() {
     if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
@@ -86,9 +115,9 @@
   ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
   document.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", (e) => {
     stop();
-    if (a.hash !== "#moon") return;
+    if (a.hash !== "#moon" && a.hash !== "#mars") return;
     e.preventDefault();
-    scrollTo({ top: landed(), behavior: "instant" });
+    scrollTo({ top: a.hash === "#moon" ? landed() : landedMars(), behavior: "instant" });
   }));
 
   const links = document.querySelectorAll("[data-nav]");
@@ -100,4 +129,7 @@
   small.addEventListener("change", place);
   place();
   renderMoon();
+  addEventListener("scroll", renderMars, { passive: true });
+  addEventListener("resize", renderMars);
+  renderMars();
 })();

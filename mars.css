@@ -1,0 +1,33 @@
+.mars{--u:min(.0598vw,.1063vh);position:relative;z-index:3;min-height:100vh;min-height:100svh;overflow:hidden;background:#0b0807;color:#fff;font-family:Barlow,sans-serif}
+.mars-art{position:absolute;right:0;bottom:calc(var(--u)*75);width:max(100vw,calc((100vh - var(--u)*225)*2.335));aspect-ratio:1672/716}
+.mars-art:before{content:"";position:absolute;inset:0;background:url(assets/mars.webp) center/100%;-webkit-mask:linear-gradient(#0000,#000 10%,#000 92%,#0000);mask:linear-gradient(#0000,#000 10%,#000 92%,#0000)}
+.mars-ship{position:absolute;left:68.7%;top:46%;height:15%;aspect-ratio:150/486}
+.mars p,.mars h2,.mars h3,.mars ul,.mars blockquote,.mars figure{margin:0;padding:0;list-style:none}
+.mars-copy{position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*150);width:calc(var(--u)*732);font-size:calc(var(--u)*17)}
+.mars .tag,.mars h3{color:#6cc4ff;font-size:calc(var(--u)*17);font-weight:600;letter-spacing:.08em}.mars h3 small{float:right;color:#a9bdd6;font-weight:400;letter-spacing:0;font-size:.8em}
+.mars h2{font:400 calc(var(--u)*35)/1.5 Michroma,sans-serif;white-space:nowrap}
+.mars .sub{font-size:calc(var(--u)*26);color:#cbd6e6}
+.mars .bio{border-left:4px solid #55bfff;padding-left:calc(var(--u)*18);margin:calc(var(--u)*14) 0 calc(var(--u)*20);max-width:calc(var(--u)*470);font-size:calc(var(--u)*18);line-height:1.3}
+.box-m{border:1px solid #4a6c94;border-radius:10px;background:#0a1220d9;padding:calc(var(--u)*13) calc(var(--u)*14);margin-top:calc(var(--u)*12)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12);margin-top:calc(var(--u)*10);align-items:start}
+.cards details{border:1px solid #34496a;border-radius:8px;padding:calc(var(--u)*9)}.cards summary{display:flex;gap:calc(var(--u)*12);cursor:pointer;list-style:none;font-size:calc(var(--u)*14);color:#b9c8da;line-height:1.25}
+.cards summary b{display:block;color:#fff;font-size:calc(var(--u)*16);margin-bottom:calc(var(--u)*5)}.cards img{display:block;width:calc(var(--u)*108);border-radius:6px}.cards figcaption{font-size:max(10px,calc(var(--u)*11));color:#8fa3bd;text-align:center}
+.cards em{display:inline-block;margin-top:calc(var(--u)*5);font-style:normal;color:#9bd6ff;border:1px solid #4b86bd;border-radius:99px;padding:0 calc(var(--u)*9);font-size:calc(var(--u)*13)}
+.cards details p{margin-top:8px;font-size:max(12px,calc(var(--u)*14))}
+.cards details[open]{position:relative;z-index:2;background:#0d1a2e}.cards details[open] p{line-height:1.3}
+.mars .extra{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:calc(var(--u)*8);font-size:calc(var(--u)*15)}.extra li+li{border-left:1px solid #34496a}.extra i{display:block;font-style:normal;font-size:1.5em}
+.mars aside{position:absolute;right:calc(var(--u)*48);top:calc(var(--u)*298);width:calc(var(--u)*245);font-size:calc(var(--u)*15)}.mars aside li{margin-top:calc(var(--u)*17)}
+.mars blockquote{position:absolute;right:calc(var(--u)*75);top:calc(var(--u)*190);font-style:italic;font-size:calc(var(--u)*17);color:#cbd6e6}
+.mars .explore{bottom:calc(var(--u)*8)}
+.mars .explore{position:absolute;left:50%;transform:translateX(-50%);color:#6cc4ff;font-size:max(12px,calc(var(--u)*16));font-weight:600;letter-spacing:.1em;text-align:center;white-space:nowrap}.mars .explore span{display:block;font-size:2em;line-height:.8;color:#fff}
+@media(max-width:900px),(orientation:portrait){
+.mars{--u:1px;display:flex;flex-direction:column;padding:130px 16px 30px}
+.mars-copy{position:static;width:auto;font-size:15px}.mars h2{font-size:clamp(22px,6.5vw,40px);white-space:normal}.mars .sub{font-size:18px}
+.cards{grid-template-columns:1fr}.mars .extra{grid-template-columns:1fr 1fr;gap:12px 0}
+.mars aside{position:static;width:auto;font-size:15px}.mars blockquote{position:static;margin:14px 0}
+.mars-art{position:relative;bottom:auto;flex:none;width:200vw;margin:20px 0 0 calc(-16px - 100vw)}
+.mars .explore{position:static;transform:none}.mars-stage{display:flex;flex-direction:column}}
+.mars .cards{clear:both}
+.to-mars{z-index:2;visibility:hidden}.to-mars .v-earth{width:60vmax;left:-18vmax;bottom:-36vmax}
+@media(min-width:901px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){.moon{height:640vh}.mars{height:260vh;min-height:0;margin-top:-160vh;overflow:visible;background:none;pointer-events:none}.mars-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#0b0807;pointer-events:auto}}
+.mars-ship img{position:relative;width:100%;height:100%}.mars-ship i{position:absolute;left:24%;width:52%;top:90%;height:60%;filter:blur(2px);background:radial-gradient(ellipse at 50% 0,#fff 0 14%,#ffd36a 30%,#ff6a1a88 52%,#0000 72%)}
