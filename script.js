@@ -54,14 +54,22 @@
     stageM.style.opacity = show;
     stageM.style.visibility = show ? "visible" : "hidden";
     stageM.style.setProperty("--drop", merged() ? `${l ** 2 * .6 * H}px` : "0px");
-    cruise(q, vh);
+    cruise(".to-mars:not(.to-io)", q, vh, 13, 1);
     const mars = $(".mars"), marsStage = $(".mars-stage"), qm = vh - mars.getBoundingClientRect().top;
     const marsShow = merged() ? range(qm, vh, 1.5 * vh) : 1;
     marsStage.style.opacity = marsShow;
     marsStage.style.visibility = marsShow ? "visible" : "hidden";
+    cruise(".to-io", qm + .3 * vh, vh, 19.5, .35);
+    const io = $(".iop"), ioStage = $(".io-stage"), qi = vh - io.getBoundingClientRect().top;
+    const ioShow = merged() ? range(qi, vh, 1.5 * vh) : 1;
+    ioStage.style.opacity = ioShow;
+    ioStage.style.visibility = ioShow ? "visible" : "hidden";
+    const di = still.matches ? 1 : merged() ? range(qi, 1.3 * vh, 2.2 * vh) : range(vh - $(".io-art").getBoundingClientRect().top, .3 * vh, .95 * vh);
+    $(".io-ship").style.transform = `translateY(${-((1 - di) ** 2) * $(".io-art").offsetHeight}px)`;
+    $(".io-ship i").style.opacity = 1 - range(di, .9, 1);
     let current = "earth";
     document.querySelectorAll("[data-scene]").forEach((s) => {
-      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5) && (s !== mars || marsShow > .5)) current = s.dataset.scene;
+      if (s !== section && s.getBoundingClientRect().top <= vh / 2 && (s !== moon || show > .5) && (s !== mars || marsShow > .5) && (s !== io || ioShow > .5)) current = s.dataset.scene;
     });
     links.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
     $(".lander").style.transform = `translateY(${y}px)`;
@@ -75,13 +83,14 @@
   function renderMars() {
     const art = $(".mars-art"), vh = innerHeight;
     const d = still.matches ? 1 : merged() ? range(vh - $(".mars").getBoundingClientRect().top, 1.3 * vh, 2.2 * vh) : range(vh - art.getBoundingClientRect().top, .3 * vh, .95 * vh);
-    $(".mars-ship").style.transform = `translateY(${-((1 - d) ** 2) * art.offsetHeight}px)`;
-    $(".mars-ship i").style.opacity = 1 - range(d, .9, 1);
+    const l = merged() ? range(vh - $(".mars").getBoundingClientRect().top, 2.6 * vh, 3.4 * vh) : 0;
+    $(".mars-ship").style.transform = `translateY(${-((1 - d) ** 2 + l ** 2 * .3) * art.offsetHeight}px)`;
+    $(".mars-ship i").style.opacity = l > 0 ? Math.min(1, l * 6) : 1 - range(d, .9, 1);
   }
 
   // Moon-to-Mars cruise, built the same way as the Earth-to-Moon one.
-  function cruise(q, vh) {
-    const root = $(".to-mars");
+  function cruise(sel, q, vh, x0, s0) {
+    const root = $(sel);
     const show = merged() ? range(q, 3.35 * vh, 3.75 * vh) : 0;
     const u = range(q, 3.5 * vh, 5.8 * vh), go = range(u, .6, 1);
     const set = (s, transform) => { root.querySelector(s).style.transform = transform; };
@@ -90,10 +99,14 @@
     set(".sun", `translate(${-3 * u}vw, ${5 * u}vh) scale(${1 - .35 * u})`);
     set(".v-earth", `translate(${-12 * u}vw, ${18 * u}vh) scale(${1 - .75 * u})`);
     set(".v-moon", `scale(${.15 + u * u})`);
-    set(".v-rocket", `translate(${13 - 8 * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${1 - .65 * go})`);
+    set(".v-rocket", `translate(${x0 - (x0 - 5) * range(u, 0, .2) + 5 * u + 12 * go}vw, ${-4 * u - 4 * go}vh) rotate(${38 * range(u, 0, .15) * (1 - go)}deg) scale(${(s0 + (1 - s0) * range(u, 0, .2)) * (1 - .65 * go)})`);
+    const j = root.querySelector(".v-jupiter");
+    if (j) j.style.transform = `scale(${.35 + .75 * u})`;
   }
 
   const landedMars = () => $(".mars").getBoundingClientRect().top + scrollY + (merged() ? 1.3 * innerHeight : 0);
+
+  const landedIo = () => $(".iop").getBoundingClientRect().top + scrollY + (merged() ? 1.3 * innerHeight : 0);
 
   function place() {
     if (small.matches) section.prepend(hud); else stage.insertBefore(hud, $(".motto"));
@@ -115,9 +128,9 @@
   ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
   document.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", (e) => {
     stop();
-    if (a.hash !== "#moon" && a.hash !== "#mars") return;
+    if (!["#moon", "#mars", "#io"].includes(a.hash)) return;
     e.preventDefault();
-    scrollTo({ top: a.hash === "#moon" ? landed() : landedMars(), behavior: "instant" });
+    scrollTo({ top: a.hash === "#moon" ? landed() : a.hash === "#mars" ? landedMars() : landedIo(), behavior: "instant" });
   }));
 
   const links = document.querySelectorAll("[data-nav]");
