@@ -23,14 +23,16 @@ Refine the front-end visual quality and motion. Do not rewrite the supplied fact
 6. Keep sections concise and recruiter-oriented. Detailed project content can open in focused modals/overlays later.
 
 ## Portfolio content
-**Identity:** Soumya Dubey. B.Tech Mechanical Engineering, Amrita Vishwa Vidyapeetham, Bengaluru. Positioning: Mechanical Engineer | Aspiring Aerospace Engineer. Contact: soumyadubey2806@gmail.com. LinkedIn: https://www.linkedin.com/in/soumyadubey-718b65286/. Resume PDF will be supplied later.
+**Identity:** Soumya Dubey. B.Tech Mechanical Engineering, Amrita Vishwa Vidyapeetham, Bengaluru. Positioning: Mechanical Engineer | Aspiring Aerospace Engineer. Contact: soumyadubey2806@gmail.com. LinkedIn: https://www.linkedin.com/in/soumyadubey-718b65286/. Résumé PDF is committed at the repository root as `Soumya_Dubey_Resume.pdf`; use this relative path for the download action.
 
 **Mission destinations**
 - Earth / Mission Control: identity, degree, short engineering direction, focus areas, contact, resume action.
 - Moon / Foundations: education; FKDC (steering team member, AIR 8, Jul–Oct 2024); GKDC (powertrain team member, Nov 2024–Feb 2025); DDC (Team Captain, Team VelAstra, AIR 17, Aug 2025–Feb 2026); leadership: Founder & Team Lead, VelAstra; Reception Chair, SAE Collegiate Club; Senior Executive, Vyom (Astrophysics Forum); Senior Executive, Ingenium (Mechanical Engineering Forum).
-- Mars / Research: featured projects: Preliminary Design of a Full-Flow Staged Combustion-Based Linear Aerospike Engine; Drag Reduction in Hypersonic Flow; Apollo-Style Earth-to-Moon Mission Design; CFD-Based Optimization of Perforated Aerofoil Pin-Fin Heat Sinks for Aerospace Cooling. Additional projects: Data-Driven Analysis of Aerospace Material for Military Applications; ML Project – Airfoil Performance Prediction; Materials Engineering Project – Aluminum 6065; Machine Vision-Based Metrology and Aerodynamic Tolerance Analysis of Airfoils Manufactured Using Laser Cutting and FDM 3D Printing.
+- Mars / Research: featured projects: preliminary LOX–methane full-flow staged-combustion linear aerospike engine design; Mach 5.75 hypersonic blunt-body drag and heat-flux study using ANSYS Fluent; Apollo-style Earth-to-Moon mission design; CFD optimization of staggered perforated NACA aerofoil pin-fin heat sinks using ANSYS Fluent and SST k–ω. Additional projects: Data-Driven Analysis of Aerospace Materials for Military Applications; ML-Based Airfoil Performance Prediction; Aluminum 6065 Materials Engineering Study; Machine-Vision-Based Metrology and Aerodynamic Tolerance Analysis of Airfoils Manufactured Using Laser Cutting and FDM 3D Printing.
 - Io / Field Operations: Volvo Group — Project Trainee; Avila Dynamics — Founding team, autonomous docking system. Teams/community: Team Odyssey (University Rover Challenge Team); Team Vegam (SAE motorsports); SAE Collegiate Club; Team VelAstra.
 - Earth return / Contact: email and LinkedIn. Resume link awaits PDF.
+
+**Skills:** ANSYS (CFD & FEA), SolidWorks, Autodesk Inventor, Fusion 360; CFD analysis, structural design, aerodynamics, fabrication, manufacturing, technical research; Python and C; critical thinking, leadership and adaptability; domain knowledge in aerospace engineering, UAV systems, propulsion, defence aviation, materials science and industrial engineering.
 
 ## Important accuracy constraints
 Do not fabricate dates for roles, metrics, grades, project outcomes, publications, or links. The aerospike and hypersonic studies are technical research projects; don't imply flight-tested hardware. The Avila Dynamics description must remain “founding team, autonomous docking system” unless more details are provided. The splashdown is a storytelling device, not a claim of a real mission.
@@ -42,4 +44,4 @@ Do not fabricate dates for roles, metrics, grades, project outcomes, publication
 - Io / Field Operations mockup.
 - Earth-return / Arabian Sea splashdown mockup.
 - Actual project images: CAD, CFD contours, prototypes, team photographs.
-- Resume PDF.
+- Résumé PDF: `Soumya_Dubey_Resume.pdf` at the repository root.
